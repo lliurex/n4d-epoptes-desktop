@@ -1,3 +1,10 @@
+n4d-epoptes-desktop (0.4.9) jammy; urgency=medium
+
+  * Setting a certificate timestamp at startup if certificate exists, since we
+    are now trying not to delete epoptes certificate if it is not necessary.  
+
+ -- Hector Garcia Huerta <hectorgh@gmail.com>  Wed, 30 Sep 2026 09:44:16 +0200
+
 n4d-epoptes-desktop (0.4.8) jammy; urgency=medium
 
   * remote certificate check is handled better
