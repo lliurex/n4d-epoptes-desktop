@@ -35,8 +35,7 @@ class EpoptesDesktopClient:
 		#if os.path.exists(self.epoptes_certificate):
 		#	os.remove(self.epoptes_certificate)
 		
-		# on second thought , lets try not to rease it for now
-		# remote steps are more reliable right now
+		# remote logic is more solid now. Lets try to avoid deleting current certificate
 		
 	#def init
 	
@@ -90,6 +89,7 @@ class EpoptesDesktopClient:
 		# we should avoid restarting epoptes-client 
 		
 		self.current_md5=self.get_certificate_md5()
+		
 		if os.path.exists(self.epoptes_certificate):
 			self.cert_ready_timestamp=int(time.time())
 		
