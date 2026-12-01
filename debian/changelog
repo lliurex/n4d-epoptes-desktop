@@ -1,7 +1,6 @@
-n4d-epoptes-desktop (0.4.10) noble; urgency=medium
+n4d-epoptes-desktop (0.4.11) noble; urgency=medium
 
-  * dummy upgrade. There are some fixes related to not deleting old
-    certificate 
+  * There are some fixes related to not deleting old certificate. 
 
  -- Hector Garcia Huerta <hectorgh@gmail.com>  Tue, 01 Dec 2026 12:28:50 +0100
 
