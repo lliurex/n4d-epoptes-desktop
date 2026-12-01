@@ -58,12 +58,17 @@ class EpoptesDesktopClient:
 		
 		context=ssl._create_unverified_context()
 		n4d=xmlrpc.client.ServerProxy("https://%s:9779"%self.server_name,allow_none=True,context=context)
-		try:
-			ret=n4d.get_n4d_id()
-			return ret["return"]
-			
-		except:
-			return None
+		
+		for t in range(0,10):
+	
+			try:
+				ret=n4d.get_n4d_id()
+				return ret["return"]
+				
+			except:
+				time.sleep(1)
+				
+		return None
 		
 	#def get_server_n4d_id
 
