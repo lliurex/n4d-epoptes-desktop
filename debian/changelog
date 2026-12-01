@@ -1,3 +1,10 @@
+n4d-epoptes-desktop (0.4.11) jammy; urgency=medium
+
+  * Some fixes related to not deleting current certificate on boot time.
+    Calculates not only md5 and timestamp, but also master_n4d_id
+
+ -- Hector Garcia Huerta <hectorgh@gmail.com>  Tue, 01 Dec 2026 12:48:42 +0100
+
 n4d-epoptes-desktop (0.4.9) jammy; urgency=medium
 
   * Setting a certificate timestamp at startup if certificate exists, since we
