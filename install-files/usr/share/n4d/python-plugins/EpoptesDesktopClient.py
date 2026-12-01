@@ -36,6 +36,7 @@ class EpoptesDesktopClient:
 		#	os.remove(self.epoptes_certificate)
 		
 		# remote logic is more solid now. Lets try to avoid deleting current certificate
+		# remote steps are more reliable right now
 		
 	#def init
 	
@@ -57,12 +58,17 @@ class EpoptesDesktopClient:
 		
 		context=ssl._create_unverified_context()
 		n4d=xmlrpc.client.ServerProxy("https://%s:9779"%self.server_name,allow_none=True,context=context)
-		try:
-			ret=n4d.get_n4d_id()
-			return ret["return"]
-			
-		except:
-			return None
+		
+		for t in range(0,10):
+	
+			try:
+				ret=n4d.get_n4d_id()
+				return ret["return"]
+				
+			except:
+				time.sleep(1)
+				
+		return None
 		
 	#def get_server_n4d_id
 
@@ -89,9 +95,9 @@ class EpoptesDesktopClient:
 		# we should avoid restarting epoptes-client 
 		
 		self.current_md5=self.get_certificate_md5()
-		
 		if os.path.exists(self.epoptes_certificate):
 			self.cert_ready_timestamp=int(time.time())
+			self.master_n4d_id = self.get_server_n4d_id()
 		
 		while True:
 			
